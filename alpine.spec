@@ -18,7 +18,7 @@ BuildRequires: aspell
 BuildRequires: pkgconfig(ncurses)
 BuildRequires: pam-devel
 BuildRequires: pkgconfig(openssl)
-BuildRequires: openldap-devel
+BuildRequires: pkgconfig(ldap)
 BuildRequires: gettext-devel
 Conflicts: pine
 Requires: aspell
