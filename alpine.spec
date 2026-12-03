@@ -46,6 +46,11 @@ patched to add support for maildir style mailboxes.
 %prep
 %autosetup -p1 -n %{name}-%{version}
 touch imap/ip6
+# -L/usr/lib selects the 32-bit ncurses, so the terminfo probe fails.
+sed -i \
+	-e 's|LDFLAGS="-L$alpine_SSLLIB $LDFLAGS"|:|' \
+	-e 's|LDFLAGS="-L${alpine_SSLDIR}/lib $LDFLAGS"|:|' \
+	configure
 %configure --without-krb5 \
            --without-tcl \
            --with-c-client-target=lfd \
