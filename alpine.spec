@@ -48,7 +48,9 @@ touch imap/ip6
            --with-system-fixed-pinerc=%{_sysconfdir}/pine.conf.fixed
 
 %build
-%make_build
+# The bundled c-client rules write OSTYPE in one directory and read it
+# from another. Parallel make loses that file.
+%make_build -j1
 
 %install
 %make_install
