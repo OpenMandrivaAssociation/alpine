@@ -1,3 +1,7 @@
+# Regenerating configure.ac with current autoconf leaves STDC_HEADERS
+# unset and defines mode_t as int. The script in the tarball is correct.
+%define _disable_rebuild_configure 1
+
 Summary: Command line email client
 Name: alpine
 Version: 2.26
