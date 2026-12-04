@@ -14,6 +14,8 @@ Patch1: alpine-2.00-link.patch
 Patch2: alpine-2.26-no-Lusrlib.patch
 # ASN1_IA5STRING is opaque in OpenSSL 4.
 Patch3: alpine-2.26-openssl4-ia5.patch
+# ASN1_INTEGER is opaque in OpenSSL 4.
+Patch4: alpine-2.26-openssl4-serial.patch
 URL: https://alpineapp.email/
 BuildRequires:	autoconf
 BuildRequires:	automake
