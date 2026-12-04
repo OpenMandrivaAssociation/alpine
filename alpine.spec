@@ -57,6 +57,9 @@ sed -i \
            --with-passfile=.alpine.passfile \
            --with-system-pinerc=%{_sysconfdir}/pine.conf \
            --with-system-fixed-pinerc=%{_sysconfdir}/pine.conf.fixed
+# Clang rejects the implicit int in the qsort probe, so the shipped
+# script records the compare argument type as char.
+sed -i 's/^#define qsort_t char$/#define qsort_t void/' include/config.h
 
 %build
 # The bundled c-client rules write OSTYPE in one directory and read it
